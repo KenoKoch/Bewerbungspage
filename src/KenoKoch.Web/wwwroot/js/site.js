@@ -18,7 +18,7 @@
         root.dataset.theme = next;
         const secure = location.protocol === 'https:' ? '; secure' : '';
         document.cookie = `theme=${next}; path=/; max-age=31536000; samesite=lax${secure}`;
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'light' ? '#f6f7fb' : '#07080f');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'light' ? '#f8f8f4' : '#121617');
     });
 
     // ---------- Mobile Navigation ----------
@@ -104,18 +104,6 @@
             });
         }
     }).observe(document.body, { childList: true, subtree: true });
-
-    // ---------- Spotlight-Effekt auf Karten ----------
-    document.addEventListener('pointermove', (event) => {
-        const card = event.target.closest?.('.spotlight');
-        if (!card) {
-            return;
-        }
-
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${event.clientY - rect.top}px`);
-    }, { passive: true });
 
     // ---------- Code kopieren ----------
     document.addEventListener('click', async (event) => {

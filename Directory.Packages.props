@@ -4,7 +4,7 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <!-- Transitive Abhängigkeiten auf gepatchte Versionen anheben (NuGet Audit) -->
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
-    <AspNetCoreVersion>10.0.13</AspNetCoreVersion>
+    <AspNetCoreVersion>10.0.16</AspNetCoreVersion>
     <EfCoreVersion>10.0.13</EfCoreVersion>
   </PropertyGroup>
 

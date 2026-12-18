@@ -9,10 +9,9 @@
          Path="/demos" />
 
 <section class="page-hero">
-    <div class="page-hero__bg" aria-hidden="true"></div>
     <div class="container">
         <span class="eyebrow"><span class="live-dot is-live" aria-hidden="true"></span> Live-Demos</span>
-        <h1 class="page-hero__title" tabindex="-1">Diese Seite läuft auf dem Stack, <span class="text-gradient">mit dem ich arbeite.</span></h1>
+        <h1 class="page-hero__title" tabindex="-1">Diese Seite läuft auf dem Stack, mit dem ich arbeite.</h1>
         <p class="page-hero__lead">.NET 10, Blazor, EF Core, Azure SQL und Azure App Service. Jede Demo hier ist echt, läuft live auf dem Server oder in Ihrem Browser – und verlinkt ihren Quelltext.</p>
         <nav class="toc" aria-label="Demos auf dieser Seite">
             @foreach (var (anchor, label, index) in Toc.Select((t, i) => (t.Anchor, t.Label, i)))

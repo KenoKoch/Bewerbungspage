@@ -90,7 +90,7 @@
     color: #fff;
     font: inherit;
     font-weight: 600;
-    background: var(--accent-gradient);
+    background: var(--accent-solid);
     cursor: pointer;
 }
 

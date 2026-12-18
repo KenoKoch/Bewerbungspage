@@ -137,8 +137,8 @@
 }
 
 .code-block__pre ::deep .ln--hl {
-    background: linear-gradient(90deg, rgba(124, 92, 255, .22), rgba(124, 92, 255, .04));
-    box-shadow: inset 2px 0 0 var(--accent-1, #7c5cff);
+    background: rgb(119 213 197 / 10%);
+    box-shadow: inset 2px 0 0 #77d5c5;
 }
 
 .code-block--animate .code-block__pre ::deep .ln {
