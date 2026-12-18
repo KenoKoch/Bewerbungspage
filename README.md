@@ -117,7 +117,7 @@ Platzhalter stehen in `[eckigen Klammern]`. Im Development-Modus zeigt die Seite
 
 - [ ] `profile.json`: Standort in `location` und im Steckbrief identisch halten. Sprachniveau und LinkedIn-Link sind optional. GitHub zeigt auf `KenoKoch/Bewerbungspage` – das Repository muss öffentlich sein, damit die Quelltext-Links funktionieren.
 - [ ] `profile.json`: Inhalte der Stationen und Skills – sie sind aus deiner Beschreibung abgeleitet, bitte auf Richtigkeit prüfen.
-- [ ] `profile.json`: Die E-Mail-Adresse `kontakt@kenokoch.de` ist ein Vorschlag – das Postfach muss existieren.
+- [ ] `profile.json`: Erreichbarkeit der unter `email` hinterlegten Kontaktadresse prüfen.
 - [ ] Optional `cvUrl` setzen (z. B. `/files/lebenslauf.pdf` und die Datei unter `src/KenoKoch.Web/wwwroot/files/` ablegen).
 - [ ] `Impressum.razor` und `Datenschutz.razor` unter `src/KenoKoch.Web/Components/Pages/`: Anschrift eintragen. Die Texte sind Vorlagen und ersetzen keine Rechtsberatung.
 - [ ] `infra/main.bicepparam`: Entra-Administrator für Azure SQL eintragen.
