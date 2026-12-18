@@ -53,10 +53,10 @@
 
   "experience": [
     {
-      "period": "seit [Monat Jahr]",
+      "period": "seit Sep. 2025",
       "role": "Softwareentwickler (Inhouse)",
-      "company": "[Unternehmen]",
-      "location": "[Ort]",
+      "company": "BorgWarner",
+      "location": "Langen (Hessen)",
       "kind": "software",
       "current": true,
       "summary": "Entwicklung einer unternehmensweiten Plattform als modularer Monolith, auf der Business-Anwendungen für die einzelnen Fachabteilungen laufen.",
@@ -69,10 +69,10 @@
       "tech": [ "C#", ".NET", "ASP.NET Core", "Blazor", "Entity Framework Core", "SQL Server", "Azure" ]
     },
     {
-      "period": "[Jahr] – [Jahr]",
-      "role": "SPS-Softwareentwickler",
-      "company": "[Unternehmen]",
-      "location": "[Ort]",
+      "period": "Okt. 2023 – Sep. 2025",
+      "role": "SPS-Programmierer",
+      "company": "BorgWarner",
+      "location": "Langen (Hessen)",
       "kind": "automation",
       "current": false,
       "summary": "Zwei Jahre Steuerungs- und Visualisierungssoftware für Anlagen im Siemens-Umfeld.",
@@ -88,9 +88,9 @@
 
   "education": [
     {
-      "period": "[Jahr] – [Jahr]",
-      "title": "[Abschluss, z. B. Ausbildung oder Studium]",
-      "institution": "[Schule oder Hochschule]",
+      "period": "2018 – 2020",
+      "title": "Staatlich geprüfter Techniker, Mechanical Engineering",
+      "institution": "Gewerblich-Technische Schulen Offenbach",
       "details": null
     }
   ],
