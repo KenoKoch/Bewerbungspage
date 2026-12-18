@@ -6,7 +6,7 @@
 @inject TimeProvider Time
 
 <SeoHead Title="Softwareentwickler C# / .NET"
-         Description="Keno Koch – Softwareentwickler für C#, .NET, Blazor und Azure. Bewerbungsseite mit Live-Demos, gebaut mit .NET 10, Blazor, EF Core, Azure SQL und Azure App Service."
+         Description="Keno Koch – Softwareentwickler in der Automobilbranche. Mein Weg von der SPS-Programmierung zur Softwareentwicklung mit C# und .NET, mit acht interaktiven Demos."
          Path="/" />
 <JsonLdPerson />
 
@@ -158,10 +158,6 @@
             </div>
             <p class="contact__meta">
                 <span><Icon Name="map-pin" Size="15" /> @Profile.Location</span>
-                @if (!string.IsNullOrWhiteSpace(Profile.Availability))
-                {
-                    <span><span class="live-dot is-live" aria-hidden="true"></span> @Profile.Availability</span>
-                }
             </p>
         </div>
     </div>

@@ -8,14 +8,14 @@
   "firstName": "Keno",
   "headline": "Softwareentwickler · C# / .NET",
   "tagline": "Ich entwickle Business-Software mit C# und .NET – vom Datenmodell in SQL Server bis zur Oberfläche in Blazor. Meine Wurzeln liegen in der Automatisierungstechnik.",
-  "availability": "Offen für neue Herausforderungen",
-  "location": "[Ort], Deutschland",
+  "availability": null,
+  "location": "Mainz, Deutschland",
   "email": "kontakt@kenokoch.de",
   "phone": null,
   "cvUrl": null,
   "links": {
     "gitHub": "https://github.com/KenoKoch",
-    "linkedIn": "https://www.linkedin.com/in/[profil]",
+    "linkedIn": null,
     "xing": null,
     "repository": "https://github.com/KenoKoch/Bewerbungspage"
   },
@@ -28,9 +28,10 @@
 
   "facts": [
     { "icon": "briefcase", "label": "Aktuell", "value": "Softwareentwickler (Inhouse)" },
+    { "icon": "factory", "label": "Branche", "value": "Automobilbranche" },
     { "icon": "code", "label": "Schwerpunkt", "value": "C# · .NET · Blazor · SQL Server" },
     { "icon": "factory", "label": "Hintergrund", "value": "2 Jahre SPS-Entwicklung (Siemens S7)" },
-    { "icon": "map-pin", "label": "Standort", "value": "[Ort], Deutschland" }
+    { "icon": "map-pin", "label": "Standort", "value": "Mainz, Deutschland" }
   ],
 
   "highlights": [
@@ -63,8 +64,7 @@
       "achievements": [
         "Konzeption und Umsetzung der Plattform als modularer Monolith mit klar getrennten Fachmodulen",
         "Entwicklung von Business-Anwendungen für verschiedene Fachabteilungen auf der gemeinsamen Basis",
-        "Abstimmung der Anforderungen direkt mit den Fachabteilungen",
-        "[Weiterer Erfolg, z. B. abgelöstes Altsystem oder Anzahl der Module und Nutzer]"
+        "Abstimmung der Anforderungen direkt mit den Fachabteilungen"
       ],
       "tech": [ "C#", ".NET", "ASP.NET Core", "Blazor", "Entity Framework Core", "SQL Server", "Azure" ]
     },
@@ -75,12 +75,11 @@
       "location": "Langen (Hessen)",
       "kind": "automation",
       "current": false,
-      "summary": "Zwei Jahre Steuerungs- und Visualisierungssoftware für Anlagen im Siemens-Umfeld.",
+      "summary": "Zwei Jahre lang habe ich Steuerungen und Bedienoberflächen für Anlagen in der Automobilbranche entwickelt.",
       "achievements": [
         "Programmierung von Siemens-S7-Steuerungen im TIA Portal (SCL, KOP/FUP)",
         "Erstellung von HMI-Visualisierungen mit WinCC",
-        "Inbetriebnahme, Test und Fehlersuche an realen Anlagen",
-        "[Branche oder Anlagentyp ergänzen]"
+        "Inbetriebnahme, Test und Fehlersuche an realen Anlagen"
       ],
       "tech": [ "Siemens S7", "TIA Portal", "WinCC", "SCL", "KOP / FUP" ]
     }
@@ -174,6 +173,6 @@
 
   "languages": [
     { "name": "Deutsch", "level": "Muttersprache" },
-    { "name": "Englisch", "level": "[Niveau, z. B. verhandlungssicher]" }
+    { "name": "Englisch" }
   ]
 }

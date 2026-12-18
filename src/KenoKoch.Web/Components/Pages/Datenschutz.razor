@@ -15,7 +15,7 @@
         <h2>1. Verantwortlicher</h2>
         <p>
             @Profiles.Profile.Name<br />
-            [Straße Hausnummer], [PLZ Ort]<br />
+            @Profiles.Profile.Location<br />
             E-Mail: <a href="@($"mailto:{Profiles.Profile.Email}")">@Profiles.Profile.Email</a>
         </p>
     </section>

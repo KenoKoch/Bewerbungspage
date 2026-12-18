@@ -81,8 +81,11 @@ public sealed class ProfileStoreTests
     [Fact]
     public void Embedded_profile_is_complete()
     {
-        var profile = new ProfileStore().Profile;
+        var store = new ProfileStore();
+        var profile = store.Profile;
 
+        Assert.Empty(store.OpenPlaceholders);
+        Assert.Contains(profile.Facts, fact => fact.Label == "Standort" && fact.Value == profile.Location);
         Assert.Equal("Keno Koch", profile.Name);
         Assert.False(string.IsNullOrWhiteSpace(profile.Tagline));
         Assert.Contains(profile.Experience, e => e.Current);

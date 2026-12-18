@@ -47,7 +47,7 @@ public static class PlatformExtensions
             {
                 Title = "KenoKoch.de API",
                 Version = "v1",
-                Description = "Öffentliche Endpunkte der Bewerbungsseite von Keno Koch – ASP.NET Core Minimal APIs. " +
+                Description = "Öffentliche Endpunkte der persönlichen Website von Keno Koch – ASP.NET Core Minimal APIs. " +
                               "Jedes Modul des modularen Monolithen bringt seine eigenen Endpunkte mit.",
             };
             return Task.CompletedTask;

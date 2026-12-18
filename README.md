@@ -1,4 +1,4 @@
-# KenoKoch.de – Bewerbungsseite als echtes .NET-Projekt
+# KenoKoch.de – Persönliche Website mit .NET und Blazor
 
 [![CI/CD](https://github.com/KenoKoch/Bewerbungspage/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/KenoKoch/Bewerbungspage/actions/workflows/ci-cd.yml)
 
@@ -115,7 +115,7 @@ Platzhalter stehen in `[eckigen Klammern]`. Im Development-Modus zeigt die Seite
 
 **Vor dem Go-live bitte prüfen und ergänzen:**
 
-- [ ] `profile.json`: Unternehmen, Zeiträume, Orte, Ausbildung, Englisch-Niveau und LinkedIn-Link (Platzhalter-Links werden automatisch ausgeblendet). GitHub zeigt auf `KenoKoch/Bewerbungspage` – das Repository muss öffentlich sein, damit die Quelltext-Links funktionieren.
+- [ ] `profile.json`: Standort in `location` und im Steckbrief identisch halten. Sprachniveau und LinkedIn-Link sind optional. GitHub zeigt auf `KenoKoch/Bewerbungspage` – das Repository muss öffentlich sein, damit die Quelltext-Links funktionieren.
 - [ ] `profile.json`: Inhalte der Stationen und Skills – sie sind aus deiner Beschreibung abgeleitet, bitte auf Richtigkeit prüfen.
 - [ ] `profile.json`: Die E-Mail-Adresse `kontakt@kenokoch.de` ist ein Vorschlag – das Postfach muss existieren.
 - [ ] Optional `cvUrl` setzen (z. B. `/files/lebenslauf.pdf` und die Datei unter `src/KenoKoch.Web/wwwroot/files/` ablegen).

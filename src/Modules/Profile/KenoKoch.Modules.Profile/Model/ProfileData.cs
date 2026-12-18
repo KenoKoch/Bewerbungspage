@@ -91,4 +91,4 @@ public sealed record SkillGroup
 
 public sealed record SkillItem(string Name, bool Focus = false);
 
-public sealed record LanguageSkill(string Name, string Level);
+public sealed record LanguageSkill(string Name, string? Level = null);

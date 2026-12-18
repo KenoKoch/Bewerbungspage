@@ -1209,24 +1209,6 @@ a:hover .link-arrow svg {
     text-underline-offset: .35rem;
 }
 
-.hero__availability {
-    display: inline-block;
-    margin-top: 1.5rem;
-    font-size: .875rem;
-    color: var(--text-muted);
-    text-decoration: none;
-}
-
-.hero__availability::before {
-    content: "";
-    display: inline-block;
-    width: .45rem;
-    height: .45rem;
-    margin-right: .55rem;
-    border-radius: 50%;
-    background: var(--accent-1);
-}
-
 .hero__visual {
     display: block;
     min-width: 0;
@@ -1258,7 +1240,6 @@ a:hover .link-arrow svg {
 }
 
 .hero__visual:hover .hero__caption,
-.hero__availability:hover,
 .bento__item:hover h3 {
     color: var(--accent-1);
 }
