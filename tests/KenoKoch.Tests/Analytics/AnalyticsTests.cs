@@ -1,6 +1,16 @@
+using KenoKoch.BuildingBlocks.Persistence;
 using KenoKoch.Modules.Analytics.Activity;
+using KenoKoch.Modules.Analytics.Components;
+using KenoKoch.Modules.Analytics.Persistence;
+using KenoKoch.Modules.Analytics.Presence;
+using KenoKoch.Modules.Analytics.Stats;
 using KenoKoch.Modules.Analytics.Tracking;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.RenderTree;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace KenoKoch.Tests.Analytics;
 
@@ -129,4 +139,84 @@ public sealed class ActivityFeedTests
         Assert.False(feed.TryReact("<script>"));
         Assert.Single(feed.Items);
     }
+}
+
+public sealed class LiveStatsStripTests
+{
+    [Fact]
+    public async Task Leaving_the_page_while_statistics_are_loading_does_not_break_the_circuit()
+    {
+        var database = new DatabaseState();
+        database.Set(DatabaseStatus.Ready);
+        var dbFactory = new PendingDbContextFactory();
+        await using var services = new ServiceCollection()
+            .AddLogging()
+            .AddSingleton(TimeProvider.System)
+            .AddSingleton(database)
+            .AddSingleton<PresenceTracker>()
+            .AddSingleton<MetricsBuffer>()
+            .AddSingleton<IDbContextFactory<AnalyticsDbContext>>(dbFactory)
+            .AddSingleton<StatsService>()
+            .BuildServiceProvider();
+        await using var renderer = new InteractiveTestRenderer(services);
+
+        var rendering = await renderer.StartAsync<LiveStatsStrip>();
+        await dbFactory.Requested.WaitAsync(TimeSpan.FromSeconds(10));
+        await renderer.RemoveAsync();
+        dbFactory.Fail();
+        await rendering.WaitAsync(TimeSpan.FromSeconds(10));
+
+        Assert.Empty(renderer.Exceptions);
+    }
+
+    /// <summary>Simuliert eine pausierte Serverless-Datenbank: Die Abfrage hängt, bis der Test sie beendet.</summary>
+    private sealed class PendingDbContextFactory : IDbContextFactory<AnalyticsDbContext>
+    {
+        private readonly TaskCompletionSource _requested = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        private readonly TaskCompletionSource<AnalyticsDbContext> _pending = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        public Task Requested => _requested.Task;
+
+        public void Fail() => _pending.SetException(new TimeoutException());
+
+        public AnalyticsDbContext CreateDbContext() => throw new NotSupportedException();
+
+        public Task<AnalyticsDbContext> CreateDbContextAsync(CancellationToken cancellationToken = default)
+        {
+            _requested.TrySetResult();
+            return _pending.Task;
+        }
+    }
+
+#pragma warning disable BL0006 // Minimaler Renderer: sammelt unbehandelte Ausnahmen, die sonst den Circuit beenden.
+    private sealed class InteractiveTestRenderer(IServiceProvider services) : Renderer(services, NullLoggerFactory.Instance)
+    {
+        private int _componentId;
+
+        public List<Exception> Exceptions { get; } = [];
+
+        public override Dispatcher Dispatcher { get; } = Dispatcher.CreateDefault();
+
+        protected override RendererInfo RendererInfo { get; } = new("Test", isInteractive: true);
+
+        /// <summary>Startet das Rendern; der innere Task endet erst, wenn alle asynchronen Arbeiten fertig sind.</summary>
+        public async Task<Task> StartAsync<TComponent>()
+            where TComponent : IComponent
+        {
+            Task rendering = Task.CompletedTask;
+            await Dispatcher.InvokeAsync(() =>
+            {
+                _componentId = AssignRootComponentId(InstantiateComponent(typeof(TComponent)));
+                rendering = RenderRootComponentAsync(_componentId);
+            });
+            return rendering;
+        }
+
+        public Task RemoveAsync() => Dispatcher.InvokeAsync(() => RemoveRootComponent(_componentId));
+
+        protected override void HandleException(Exception exception) => Exceptions.Add(exception);
+
+        protected override Task UpdateDisplayAsync(in RenderBatch renderBatch) => Task.CompletedTask;
+    }
+#pragma warning restore BL0006
 }

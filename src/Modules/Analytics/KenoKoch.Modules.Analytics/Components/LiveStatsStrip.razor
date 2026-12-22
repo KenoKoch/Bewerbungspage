@@ -70,8 +70,10 @@
         Database.Changed += OnChanged;
         _cts = new CancellationTokenSource();
 
+        // Token vorab lesen: Beim Seitenwechsel während des Ladens ist _cts danach bereits freigegeben.
+        var token = _cts.Token;
         await LoadAsync();
-        _ = RefreshLoopAsync(_cts.Token);
+        _ = RefreshLoopAsync(token);
     }
 
     private async Task RefreshLoopAsync(CancellationToken cancellationToken)
