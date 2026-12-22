@@ -105,8 +105,11 @@
         }
 
         _cts = new CancellationTokenSource();
-        _snapshot = await Runtime.GetSnapshotAsync(includeDatabase: true, _cts.Token);
-        _ = RefreshLoopAsync(_cts.Token);
+
+        // Token vorab lesen: Beim Seitenwechsel während des Ladens ist _cts danach bereits freigegeben.
+        var token = _cts.Token;
+        _snapshot = await Runtime.GetSnapshotAsync(includeDatabase: true, token);
+        _ = RefreshLoopAsync(token);
     }
 
     private async Task RefreshLoopAsync(CancellationToken cancellationToken)
