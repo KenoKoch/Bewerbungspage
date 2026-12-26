@@ -5,7 +5,7 @@
     <!-- Transitive Abhängigkeiten auf gepatchte Versionen anheben (NuGet Audit) -->
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
     <AspNetCoreVersion>10.0.16</AspNetCoreVersion>
-    <EfCoreVersion>10.0.13</EfCoreVersion>
+    <EfCoreVersion>10.0.16</EfCoreVersion>
   </PropertyGroup>
 
   <ItemGroup Label="ASP.NET Core &amp; Blazor">
@@ -32,7 +32,7 @@
   </ItemGroup>
 
   <ItemGroup Label="Tests">
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
     <PackageVersion Include="coverlet.collector" Version="6.0.4" />
